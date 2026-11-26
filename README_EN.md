@@ -101,6 +101,7 @@ Compress-Archive -LiteralPath '.\skill\exam-study-coach' -DestinationPath '.\exa
 
 ## Design principles
 
+- **Start with one small action.** If getting started feels hard, begin with a task you can tackle in five minutes or less. Get feedback after each attempt and save a concrete first step for next time.
 - **Ground the scope in evidence.** Current syllabi and notices establish the scope. Past papers and samples show question style. Textbooks and open courses help explain the topic. With limited materials, start with a provisional lesson.
 - **Finish one example, then try one independently.** For calculations, check the setup and units. For essays, check the claim and evidence. For oral and practical exams, check whether the response meets the task.
 - **Fix the first step that affected the result.** Identify where the reasoning, setup, or calculation diverged. Use official marking guidance when available.
