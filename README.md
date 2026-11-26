@@ -1,66 +1,151 @@
 <div align="center">
   <h1>exam-study-coach</h1>
-  <p><em>通用备考教练。排复习计划、从零学、做题、模拟、回做错题。</em></p>
+  <p><a href="README_EN.md">English</a></p>
+  <p><em>你的通用备考教练，帮你定计划、看考纲、从零学、练题、模拟和回做错题。</em></p>
+  <p>
+    <img alt="Type: Agent Skill" src="https://img.shields.io/badge/Type-Agent%20Skill-7c3aed">
+    <a href="#codex"><img alt="Codex 安装" src="https://img.shields.io/badge/Codex-Install-0A66C2"></a>
+    <a href="#trae"><img alt="TRAE 安装" src="https://img.shields.io/badge/TRAE-Install-111827"></a>
+    <a href="#workbuddy"><img alt="WorkBuddy 安装" src="https://img.shields.io/badge/WorkBuddy-Install-00A4FF"></a>
+    <a href="#windows-powershell"><img alt="Windows 安装" src="https://img.shields.io/badge/Windows-PowerShell-0078D4"></a>
+  </p>
 </div>
 
-一个装在 Codex 里的备考 Skill。学校期末、升学考试、语言考试和职业资格考试都能用。告诉它你要考什么、手上有什么资料、实际能学多久，它会按题型安排下一步。
+一个装在 Codex、TRAE 或 WorkBuddy 里的备考 Skill。大学期末、升学考试、语言考试和职业资格考试都能用。告诉它你要考什么、手上有什么资料、每天真正能学多久，它会把备考拆成可以动手做的小节。
 
-## 能做什么
+## 七种模式
 
-| 场景 | 这样说 | 它会怎么做 |
+装好后，在客户端选中 `exam-study-coach`，再直接说你想做什么。
+
+| 模式 | 这样说 | 它做什么 |
 | --- | --- | --- |
-| 定计划 | `三周后考两门，工作日每天只剩 45 分钟` | 按考试日期、已有安排和实际可用时间分配复习块 |
-| 核对范围 | `这是考纲和老师发的样卷，哪些内容先练？` | 用考纲确认范围，用样卷判断题型和难度，标出待核实的部分 |
-| 零基础试学 | `我还没有复习资料，带我先学一个小节` | 选一个临时入口，讲完整例题，再给一道匹配的练习 |
-| 用视频链接学 | `我想跳过这个视频，用文字和例题讲给我` | 优先读取可访问的字幕或讲义，再按需用可核实的同主题资料补充 |
-| 练题或模拟 | `按这份样卷做一次口试模拟，一次问一题` | 按已确认的题型和要求出题，作答后给反馈 |
-| 复习错题 | `接着上次，先给我回做那道题的变式` | 根据记录找到最值得回做的一题，再用独立作答判断下一步 |
+| 📅 定计划 | `三周后考两门，工作日每天只剩 45 分钟` | 把考试先后、已有安排和可用时间放在一起，给出每阶段先做什么。只想聊方案时，先讨论取舍 |
+| 🗂️ 核对考纲 | `这是考试通知和老师发的样卷，哪些内容先练？` | 用通知定范围、用样卷看题型和难度，列出能确认的内容和待核实的部分 |
+| 📚 从零学 | `我没资料，先带我学一个入门小节` | 找一个临时入口，讲完例题，再给一道同类练习。等拿到正式材料后校准范围 |
+| 🎬 用视频链接学 | `我想跳过这个视频，你从零讲给我` | 读取可访问的字幕、讲稿或讲义。只有标题时，说明实际读到了什么，再找可靠资料补讲 |
+| ✍️ 练一道题 | `给我一道同类题，等我答完再讲` | 写清影响答案的前提，按你交出的步骤检查。卡在局部就补那一步 |
+| 🎯 模拟考试 | `按这份样题做一次 15 分钟的口试模拟` | 按已确认的形式、题型和限时练习，答后对照评分标准或给出练习反馈 |
+| 🔁 回做错题 | `接着上次，先让我闭卷回做那道题` | 读已有的错题或断点，先做一题，再根据独立作答决定补旧题还是推进新内容 |
 
 ## 30 秒上手
 
-在 macOS 或 Linux 上，把 Skill 文件夹复制到 Codex 用户目录：
+用浏览器[下载仓库 ZIP](https://github.com/GUOBA250/exam-study-coach/archive/refs/heads/main.zip)并解压，找到 `skill/exam-study-coach/`。这个目录就是要安装的 Skill。习惯用 Git 的话，可以这样下载。
 
 ```bash
 git clone https://github.com/GUOBA250/exam-study-coach.git
-mkdir -p "$HOME/.agents/skills"
-cp -R exam-study-coach/skill/exam-study-coach "$HOME/.agents/skills/"
+cd exam-study-coach
 ```
 
-也可以下载仓库 ZIP，解压后手动复制 `skill/exam-study-coach/`。只在当前项目使用时，可放到项目的 `.agents/skills/`。如果 Skill 没出现在选择器里，重启 Codex 后再试。 [Codex Skill 文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
-
-在对话里输入 `$` 选择 `exam-study-coach`，例如：
+按下面的产品说明安装，然后开个新对话。Codex 输入 `$` 选 Skill，TRAE 输入 `/` 选 Skill，WorkBuddy 可以直接说「用 `exam-study-coach` 帮我备考」。
 
 ```text
-$exam-study-coach 我两周后考试。先帮我看考纲和题型，我今天只想聊方案。
-$exam-study-coach 讲这个视频链接里的小节，从零讲，带我做一道例题。
-$exam-study-coach 根据这份样卷做 15 分钟模拟。先只发题，答完再讲。
+我两周后考两门，平时每天只能抽 45 分钟。先帮我看怎么分时间，我今天只聊方案。
+这是光学这一节的视频链接。请从零讲，带我做一道例题，再给我一道变式。
+根据这份样题做 15 分钟模拟。先只发题，答完再讲。
 ```
 
-## 它怎么带你学
+## 安装到不同产品
 
-- **范围有出处。** 当期考纲和考试通知用来定范围，真题和样题用来确认题型，教材和公开课用来讲知识点。
-- **每次学到能下笔。** 先看一道完整示范，再独立做一题。计算题看列式和单位，论述题看观点和论据，口试和实操按任务要求反馈。
-- **从具体卡点续上。** 首答、提示后完成、独立回做分开记。收尾留一道最值得回做的题，下次从那里继续。
-- **计划按空档来。** 工作、上课和其他考试一起算进时间预算。开始日期或考期还没定时，先给能执行的一小步。
+| 产品 | Windows | macOS / Linux |
+| --- | --- | --- |
+| [Codex](#codex) | `%USERPROFILE%\.agents\skills\` | `~/.agents/skills/` |
+| [TRAE 国内版](#trae) | 界面导入，或 `%USERPROFILE%\.trae-cn\skills\` | 界面导入，或 `~/.trae-cn/skills/` |
+| [WorkBuddy](#workbuddy) | 在客户端上传 Skill 文件夹或其 ZIP | macOS 客户端使用同样的导入方式 |
 
-## 常见问题
+表格里的路径是父目录。复制时保留整个 `exam-study-coach` 文件夹，让 `SKILL.md` 直接位于它里面。
 
-**手头只有一份作业，能开始吗？** 可以。先用作业定位知识点和题型，考试范围等当期材料确认。如果连作业也没有，可以从一个临时入门小节开始。
+### Codex
 
-**视频只有链接，AI 能讲吗？** 能读到字幕、讲稿或讲义时，会基于读到的内容讲。如果只有标题，它会说明实际读到了什么，并尽量从可核实的资料继续。要核对视频里某个公式或图形时，可以补一张截图。
+macOS 或 Linux 在下载后的仓库根目录运行下面两行。Windows 可以按上表复制文件夹，也可以用 [PowerShell 命令](#windows-powershell)。如果只想让一个项目使用，就复制到该项目的 `.agents/skills/`。
 
-**能像老师一样给分吗？** 有官方答案或评分标准时可以逐项核对。材料不足时给练习反馈，估分会说明依据。考试成绩以正式阅卷为准。
+```bash
+mkdir -p "$HOME/.agents/skills"
+cp -R skill/exam-study-coach "$HOME/.agents/skills/"
+```
 
-**下次怎么接着学？** 支持读写文件时，可以在现有学习笔记里保留作答、错因和下次回做题。只用聊天时，把最后的断点摘要带到下次即可。
+回到对话，输入 `$` 后选 `exam-study-coach`。列表没刷新时可以重启 Codex。 [Codex Skill 文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+### TRAE
+
+1. 在 TRAE IDE 打开 **设置 → 技能与命令**，在技能区点 **创建**，选择全局或项目技能。
+2. 上传 `skill/exam-study-coach/SKILL.md`。确认名称是 `exam-study-coach` 后保存。
+3. 在对话框输入 `/`，从技能菜单选择 `exam-study-coach`。
+
+国内版也可以按上表复制到全局目录。只给一个项目使用时，可以放在该项目的 `.trae/skills/`，然后在 TRAE 打开这个项目。国际版请从 `Settings → Rule & Skills → Skills → Create` 导入同一个文件。 [TRAE 国内版文档](https://docs.trae.cn/ide_skills) · [TRAE 国际版导入说明](https://www.trae.ai/blog/trae_tutorial_0115)
+
+### WorkBuddy
+
+1. 解压 GitHub 下载的源码包，取出里面的 `skill/exam-study-coach/` 文件夹。
+2. 在 WorkBuddy 左侧打开 **专家·技能·连接器 → 技能**，点击 **添加技能 → 上传技能**。
+3. 把 `exam-study-coach` 文件夹拖进上传区域，或将这个文件夹单独压缩成 ZIP 后上传。导入成功后，在 **已安装** 里确认它已启用。
+4. 开一个新任务，说「用 `exam-study-coach` 帮我按考纲计划复习」。 [WorkBuddy 技能文档](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+
+### Windows PowerShell
+
+进入解压或克隆后的仓库根目录，选一个目标目录，然后复制。
+
+```powershell
+# Codex。装 TRAE 国内版时，改用下一行注释中的路径。
+$skillsDir = Join-Path $env:USERPROFILE '.agents\skills'
+# $skillsDir = Join-Path $env:USERPROFILE '.trae-cn\skills'
+
+New-Item -ItemType Directory -Force -Path $skillsDir | Out-Null
+Copy-Item -LiteralPath '.\skill\exam-study-coach' -Destination $skillsDir -Recurse -Force
+```
+
+WorkBuddy 可以直接拖入文件夹。如果用 ZIP，从仓库根目录运行下面这行，再上传生成的 `exam-study-coach.zip`。
+
+```powershell
+Compress-Archive -LiteralPath '.\skill\exam-study-coach' -DestinationPath '.\exam-study-coach.zip' -Force
+```
+
+## 设计原则
+
+- **先弄清考什么。** 当期考纲和通知定范围，真题和样题看题型，教材和公开课负责讲清知识。缺资料时可以先试学，并标明范围待确认。
+- **先做一题完整的。** 从题目在问什么讲到完整解法，再留一道变式给你。计算题看列式和单位，论述题看观点和论据，口试和实操看任务完成情况。
+- **先补最影响结果的一步。** 算错了就查从哪里数错、列错或算错。能判的按参考解给反馈，有正式评分细则时对照得分点。
+- **首答、补救、回做分开。** 做题时需要哪种提示就照实记录。收尾只留最值得回做的一题或一步，下一轮从它接上。
+- **计划用同一个时间预算。** 工作、上课和其他考试占用的时间一起算。接近截止就做能收尾的题，剩下的记成断点。
+- **冲刺看证据。** 时间宽松时补前置并安排回做，时间紧时优先练范围明确、现在能拿到分的题。
+
+## 典型一天
+
+假设今天下班后有 45 分钟，已经学过一小节，手上有老师发的样题。
+
+1. **5 分钟回做。** 合上笔记，用一道短题检查上次的卡点。
+2. **20 分钟学新小节。** 选和这次考试相关的一道典型题，看完完整示范。
+3. **15 分钟独立练。** 换一个条件自己作答。做完根据题解找最早出现的错处。
+4. **5 分钟收尾。** 留下这次独立做到哪、下一次先回做哪一步。离考试很近时，可以把新学时段换成一组同题型练习。
 
 ## 目录结构
 
 ```text
 exam-study-coach/
-├── README.md
+├── README.md                         # 中文介绍与安装
+├── README_EN.md                      # 英文介绍与安装
 └── skill/exam-study-coach/
-    ├── SKILL.md
-    └── agents/openai.yaml
+    ├── SKILL.md                      # 备考、练题、反馈和续接规则
+    └── agents/openai.yaml             # Codex 菜单名称和示例指令
 ```
 
-入口见 [SKILL.md](skill/exam-study-coach/SKILL.md)。技术面试练习见 [learning-coach-skill](https://github.com/GUOBA250/learning-coach-skill)。
+安装和迁移时用 `skill/exam-study-coach/` 即可。实际规则见 [SKILL.md](skill/exam-study-coach/SKILL.md)。
+
+## 常见问题
+
+**Windows 没装 Git 和 Node.js，能用吗？** 可以。下载源码 ZIP 后解压，按相应客户端的界面导入或手动复制。Skill 的规则直接写在 Markdown 里。
+
+**装完为什么找不到？** 目录安装时检查 `exam-study-coach/SKILL.md` 有没有多套一层文件夹。界面导入时确认 Skill 已启用，再开新对话。TRAE 项目技能还要打开对应工作区。
+
+**零基础、手头没资料，怎么开始？** 先告诉它考试名称或一个可能会学的章节。它可以用可核实的公开资料讲一题，等你拿到当期考纲或题目再调整。
+
+**只发视频链接，AI 能讲吗？** 能读取字幕或讲义时就基于实际内容讲。只能读到标题时，它会说明改用哪些资料。要核对某段推导或一张图，可以补一张截图。
+
+**能像老师一样给分吗？** 有答案和评分标准时，可以逐项核对。只有参考解时，它会给练习反馈，估分也会说明依据。
+
+**下次怎么接？** 支持读写文件时，沿用你的学习笔记记录作答、错处和下次回做题。只用聊天时，可以把最后的断点摘要带到下次。
+
+## 维护约定
+
+备考规则以 [SKILL.md](skill/exam-study-coach/SKILL.md) 为准。修改功能或安装方式时，同步两版 README 和受影响的示例。升级已复制的版本时，重新复制或导入最新的 Skill 文件夹即可。
+
+技术面试、算法默写和项目口述见 [learning-coach-skill](https://github.com/GUOBA250/learning-coach-skill)。
