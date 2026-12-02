@@ -54,6 +54,14 @@ cd exam-study-coach
 
 表格里的路径是父目录。复制时保留整个 `exam-study-coach` 文件夹，让 `SKILL.md` 直接位于它里面。
 
+### 个人画像（可选）
+
+新人可以直接选 `exam-study-coach`。教练会一轮问一件事，先了解考试、日期、科目和可用时间。按需要再了解基础、已有资料或目标分数。你可以说不知道或跳过，也可以直接说「先带我试学一题」。
+
+一般备考会在建档后直接给一份排到考试的计划，列出每周重点、验收目标和首周每天做什么。每天收尾或下次回来时，说一下实际做了哪些、哪一步还卡，教练就会调整接下来几天。比如今天的条件概率还需要看答案，明天就先留一道独立复测，再决定开多少新内容。
+
+想跨聊天继续，可以让教练保存画像，例如「保存为 `小林`」，下次说「用 `小林` 的画像，接着备考」。也可以用[画像模板](skill/exam-study-coach/profiles/example.md)自己填写，按名称或完整路径指定，或在工作区规则里绑定路径。客户端不能保存文件时，可以把画像摘要复制到下一次聊天。升级前保留自己的画像文件，课程进度写在各科笔记里。
+
 ### Codex
 
 macOS 或 Linux 在下载后的仓库根目录运行下面两行。Windows 可以按上表复制文件夹，也可以用 [PowerShell 命令](#windows-powershell)。如果只想让一个项目使用，就复制到该项目的 `.agents/skills/`。
@@ -126,7 +134,8 @@ exam-study-coach/
 ├── README_EN.md                      # 英文介绍与安装
 └── skill/exam-study-coach/
     ├── SKILL.md                      # 备考、练题、反馈和续接规则
-    └── agents/openai.yaml             # Codex 菜单名称和示例指令
+    ├── agents/openai.yaml             # Codex 菜单名称和示例指令
+    └── profiles/example.md           # 可选的个人画像模板
 ```
 
 安装和迁移时用 `skill/exam-study-coach/` 即可。实际规则见 [SKILL.md](skill/exam-study-coach/SKILL.md)。

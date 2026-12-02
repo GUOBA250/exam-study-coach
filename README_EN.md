@@ -54,6 +54,14 @@ Use this sample paper for a 15-minute mock. Give me the questions first and wait
 
 For directory installation, copy the entire `exam-study-coach` folder into the listed parent directory. `SKILL.md` should be directly inside `exam-study-coach`.
 
+### Optional personal profile
+
+First-time users can select `exam-study-coach` and let it guide them. It asks one question per turn about the exam, date, subjects, and available study time. It asks about your starting point, materials, or target score when those details affect the plan. You can skip a question or ask to start with a trial problem.
+
+For general exam prep, the coach gives you a plan through exam day after setup, with weekly priorities, checkpoints, and daily tasks for the first week. At the end of a session or when you return, tell it what you finished and where you got stuck. It updates the next few days. For example, if you still needed help with conditional probability today, it schedules an independent retry before adding more new material tomorrow.
+
+To reuse a profile across chats, ask the coach to save it under a name. You can also fill in the [profile template](skill/exam-study-coach/profiles/example.md) yourself, select it by name or full path, or bind the path in your workspace instructions. If your client cannot save files, copy the profile summary into your next chat. Keep your profile when upgrading and record progress in the relevant course notes.
+
 ### Codex
 
 On macOS or Linux, run the following from the downloaded repository's root. On Windows, copy the folder to the location above or use [PowerShell](#windows-powershell). For project-only use, copy it into that project's `.agents/skills/` instead.
@@ -126,7 +134,8 @@ exam-study-coach/
 ├── README_EN.md                      # English guide
 └── skill/exam-study-coach/
     ├── SKILL.md                      # Planning, practice, feedback, and review
-    └── agents/openai.yaml             # Codex display name and starter prompt
+    ├── agents/openai.yaml             # Codex display name and starter prompt
+    └── profiles/example.md           # Optional personal profile template
 ```
 
 Copy `skill/exam-study-coach/` to install or move the skill. The full workflow is in [SKILL.md](skill/exam-study-coach/SKILL.md).
